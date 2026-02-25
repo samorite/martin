@@ -1,0 +1,9 @@
+project NovaOS
+{
+  system desktop {
+    // declarative enables
+    enable adaptive interface;
+    enable secure memory;
+    deploy local build;
+  }
+}

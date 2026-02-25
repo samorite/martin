@@ -1,0 +1,175 @@
+# Martin Syntax Examples
+
+This file demonstrates basic syntax for Martin's core structural concepts.
+The aim is to be human-readable, intent-driven, and structured without being bracket-heavy.
+
+## 1. Project Declaration
+
+A Project is the highest-level container.
+
+```/dev/null/example.martin#L10-11
+Project "MyFutureOS"
+    description "A next-generation desktop operating system."
+```
+
+## 2. System Definition
+
+A System encapsulates related functionalities within a Project.
+
+```/dev/null/example.martin#L17-23
+System "DesktopEnvironment"
+    description "Manages the user interface and core desktop functionalities."
+    uses Memory "SystemMemory"
+    uses Processes "UIScheduler"
+    contains Module "WindowManager"
+    contains Module "FileManager"
+    contains Agent "AssistantAI"
+```
+
+## 3. Module Definition
+
+Modules are self-contained, reusable units of functionality.
+
+```/dev/null/example.martin#L29-37
+Module "WindowManager"
+    description "Handles creation, movement, and destruction of windows."
+    interface
+        expose function "createWindow" arguments (title: Text, width: Integer, height: Integer) returns (WindowID)
+        expose function "moveWindow" arguments (id: WindowID, x: Integer, y: Integer)
+    logic
+        on "createWindow"
+            log "Creating new window with title {title}"
+            # Internal logic for window creation
+```
+
+## 4. Agent Definition
+
+Agents are autonomous entities capable of sensing, reasoning, and acting.
+
+```/dev/null/example.martin#L43-52
+Agent "AssistantAI"
+    description "Provides AI-assisted task management and user support."
+    goals
+        goal "OptimizeUserWorkflow" priority high
+        goal "RespondToQueries" priority medium
+    capabilities
+        can "UnderstandNaturalLanguage"
+        can "ManageTasks" using Module "TaskManagement"
+        can "AccessSystemInfo" using System "SystemCore"
+    behavior
+        on event "UserQuery"
+            if query contains "optimize" then call goal "OptimizeUserWorkflow"
+            else call goal "RespondToQueries"
+```
+
+## 5. Flow Definition
+
+Flows define the sequence and dependencies of operations.
+
+```/dev/null/example.martin#L58-65
+Flow "BootSequence"
+    description "Defines the operating system's startup process."
+    step "InitializeHardware" using Module "HardwareAbstraction"
+    step "LoadKernel" using Module "KernelCore" depends on "InitializeHardware"
+    step "StartDesktopEnvironment" using System "DesktopEnvironment" depends on "LoadKernel"
+    on completion
+        display message "Operating System Ready"
+```
+
+## 6. Interface Definition
+
+Interfaces specify how components interact.
+
+```/dev/null/example.martin#L71-77
+Interface "FileAccess"
+    description "Standard interface for file system operations."
+    function "readFile" arguments (path: Text) returns (Content: Binary)
+    function "writeFile" arguments (path: Text, content: Binary) returns (Success: Boolean)
+    event "FileModified" arguments (path: Text, type: Text)
+```
+
+## 7. Memory Definition
+
+Memory manages data storage and access.
+
+```/dev/null/example.martin#L83-88
+Memory "UserPreferences"
+    description "Stores user-specific settings."
+    type KeyValueStore
+    data
+        "theme" = "dark"
+        "language" = "en-US"
+```
+
+## 8. Process Definition
+
+Processes are active execution units.
+
+```/dev/null/example.martin#L94-98
+Process "BackgroundUpdater"
+    description "Periodically checks for system updates."
+    schedule every 24 hours
+    action
+        run command "check_for_updates.martin"
+```
+
+## 9. Output Declaration
+
+Output defines how a system or module presents its results.
+
+```/dev/null/example.martin#L104-107
+Output "SystemStatus"
+    description "Provides real-time system metrics."
+    format JSON
+    data source System "SystemCore" metrics
+```
+
+## 10. Deploy Directive
+
+Deploy manages the deployment and scaling.
+
+```/dev/null/example.martin#L113-117
+Deploy "DesktopEnvironmentDeployment"
+    target platform "x86_64-linux"
+    resources
+        cpu cores 4
+        memory gigabytes 8
+    strategy "HighAvailability"
+```
+
+## 11. Intent Expansion Example
+
+This is how Martin processes natural language intent into structured components.
+
+```/dev/null/example.martin#L123-125
+Create a desktop operating system with secure memory handling, adaptive UI, multi-process scheduling, and AI-assisted task management
+```
+
+Internally, Martin would expand this into a structure similar to:
+
+```/dev/null/example.martin#L129-148
+Project "GeneratedDesktopOS"
+    description "Automatically generated based on user intent."
+
+    System "CoreOS"
+        contains Module "SecureMemoryHandler"
+        contains Module "AdaptiveUIManager"
+        contains Process "MultiProcessScheduler"
+        contains Agent "AITaskManager"
+
+    Module "SecureMemoryHandler"
+        description "Ensures memory safety and isolation."
+        # ... detailed implementation ...
+
+    Module "AdaptiveUIManager"
+        description "Adjusts UI based on user behavior and context."
+        # ... detailed implementation ...
+
+    Process "MultiProcessScheduler"
+        description "Manages concurrent process execution."
+        # ... detailed implementation ...
+
+    Agent "AITaskManager"
+        description "Assists with task prioritization and management."
+        # ... detailed implementation ...
+```
